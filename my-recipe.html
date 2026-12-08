@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض أعمالي</title>
+    <style>
+        /* TODO 1: تعريف متغيرات CSS داخل :root */
+        :root {
+            --primary: #4caf50;
+            --bg-dark: #0f0f1a;
+            --bg-card: #1a1a2e;
+            --text: #e0e0e0;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* تنسيقات عامة للصفحة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            direction: rtl;
+        }
+
+        /* TODO 3 & TODO 6: حركات keyframes للظهور التدريجي */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TODO 2: شريط التنقل مع تأثيرات الانتقال والعنصر الوهمي */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(26, 26, 46, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: "";
+            display: block;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* TODO 3: نص القسم الرئيسي مع حركة ظهور تدريجي */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin: 10px 0;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            color: #a0a0b0;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            animation: fadeInUp 0.8s ease-out 1s both;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #388e3c;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* عناوين الأقسام العامة */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        /* TODO 4: بطاقات المهارات مع تكبير عند التمرير */
+        .skills-section {
+            padding: 80px 8%;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        /* TODO 5: بطاقات المشاريع مع طبقة فوق الصورة */
+        .projects-section {
+            padding: 80px 8%;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #2a2a4a;
+        }
+
+        .project-info {
+            text-align: center;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 15, 26, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            padding: 20px;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay h3 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .project-overlay p {
+            margin-bottom: 20px;
+            color: #a0a0b0;
+        }
+
+        /* TODO 6: حركات قسم التواصل والتذييل */
+        .contact-section {
+            padding: 80px 8%;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--bg-card);
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل (TODO 2) -->
+    <nav class="navbar">
+        <div class="logo">معرض أعمالي</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link">الرئيسية</a></li>
+            <li><a href="#skills" class="nav-link">المهارات</a></li>
+            <li><a href="#projects" class="nav-link">المشاريع</a></li>
+            <li><a href="#contact" class="nav-link">تواصل معي</a></li>
+        </ul>
+    </nav>
+
+    <!-- القسم الرئيسي (TODO 3) -->
+    <section id="home" class="hero">
+        <h3>مرحباً، أنا</h3>
+        <h1>سجى أبو العنين</h1>
+        <h2>مطوّر واجهات أمامية (Front-End)</h2>
+        <p>أصمم تجارب ويب جميلة ومتجاوبة ومتحركة باستخدام تقنيات CSS الحديثة.</p>
+        <div class="hero-btns">
+            <a href="#projects" class="btn btn-primary">شاهد أعمالي</a>
+            <a href="#contact" class="btn btn-outline">تواصل معي</a>
+        </div>
+    </section>
+
+    <!-- قسم المهارات (TODO 4 & TODO 6) -->
+    <section id="skills" class="skills-section">
+        <div class="section-title">
+            <h2>مهاراتي</h2>
+            <p>التقنيات والأدوات التي أعمل بها</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">🖥</div>
+                <h3>HTML5</h3>
+                <p>وسوم دلالية وإمكانية الوصول</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h3>CSS3</h3>
+                <p>الحركات، Grid، Flexbox</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+                <h3>JavaScript</h3>
+                <p>ES6+، والتعامل مع DOM</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🛠</div>
+                <h3>Git & GitHub</h3>
+                <p>إدارة الإصدارات والعمل الجماعي</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">📱</div>
+                <h3>التصميم المتجاوب</h3>
+                <p>البدء بتصميم الهاتف أولاً</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🌟</div>
+                <h3>Bootstrap</h3>
+                <p>بناء الواجهات بسرعة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المشاريع (TODO 5) -->
+    <section id="projects" class="projects-section">
+        <div class="section-title">
+            <h2>مشاريعي</h2>
+            <p>بعض أعمالي الحديثة</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>لوحة تحكم متجر إلكتروني</h3>
+                </div>
+                <div class="project-overlay">
+                    <h3>لوحة تحكم متجر إلكتروني</h3>
+                    <p>HTML، CSS، JavaScript</p>
+                    <a href="#" class="btn btn-primary">عرض المشروع</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>تطبيق الطقس</h3>
+                </div>
+                <div class="project-overlay">
+                    <h3>تطبيق الطقس</h3>
+                    <p>JavaScript، الربط مع API</p>
+                    <a href="#" class="btn btn-primary">عرض المشروع</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>صفحة تعريفية لتطبيق جوال</h3>
+                </div>
+                <div class="project-overlay">
+                    <h3>صفحة تعريفية لتطبيق جوال</h3>
+                    <p>HTML، CSS، Bootstrap</p>
+                    <a href="#" class="btn btn-primary">عرض المشروع</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل والتذييل -->
+    <section id="contact" class="contact-section">
+        <h2>تواصل معي</h2>
+        <p>لا تتردد في التواصل معي للتعاون أو لمجرد دردشة ودية</p>
+        <div class="social-links">
+            <a href="mailto:sajamoh47200492@gmail.com">البريد الإلكتروني</a>
+            <a href="https://github.com/sajamohammmed" target="_blank">GitHub</a>
+            <a href="#" target="_blank">LinkedIn</a>
+            <a href="#" target="_blank">Twitter</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>صُمّم بحركات CSS خالصة | جامعة الأقصى - تصميم وإدارة مواقع الإنترنت 1</p>
+    </footer>
+
+</body>
+</html>
